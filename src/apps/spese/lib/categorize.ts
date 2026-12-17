@@ -3,21 +3,21 @@ import type { RawEntry } from './importers'
 
 /**
  * Built-in hints for Swiss shops, transport, insurers and telecoms. Rules the person
- * makes ("always put X in Y") come first. Matching is on whole words, case-insensitive.
+ * makes ("always put X in Y") come first. Matching is on whole words (accented letters included), case-insensitive.
  */
 const HINTS: [Category, RegExp][] = [
-  ['salute', /\b(css|helsana|swica|sanitas|visana|assura|groupe mutuel|concordia|kpt|atupri|ökk|oekk|sympany|egk|agrisano|cassa malati|krankenkasse|caisse[- ]maladie|farmacia|apotheke|pharmacie|amavita|sun ?store|coop vitality|dr\.? med)\b/i],
-  ['assicurazioni', /\b(axa|mobiliar|mobiliare|zurich versicherung|zurich assicurazioni|generali|allianz|baloise|helvetia|vaudoise|smile\.direct|tcs)\b/i],
-  ['spesa', /\b(migros|coop|denner|lidl|aldi|volg|spar|manor food|aligro|globus delicatessa|otto'?s|landi)\b/i],
-  ['trasporti', /\b(sbb|cff|ffs|tpl|fart|autopostale|postauto|arcobaleno|ztv|zvv|tpg|bls|shell|avia|bp|eni|agrola|tamoil|socar|migrol|parking|parcheggio|parkhaus|mobility|uber)\b/i],
-  ['comunicazioni', /\b(swisscom|sunrise|salt|wingo|yallo|quickline|upc|serafe|m-budget mobile|coop mobile|init7)\b/i],
-  ['casa', /\b(affitto|miete|loyer|pigione|ses|aet|aim|ewz|ckw|bkw|romande energie|elettricità|strom|energie|nebenkosten|spese accessorie|charges)\b/i],
-  ['tasse', /\b(imposte|steuern|steueramt|impôts|ufficio circondariale di tassazione|amministrazione federale delle contribuzioni|estv|tassa|gebühr)\b/i],
-  ['svago', /\b(netflix|spotify|disney|cinema|kino|ristorante|restaurant|pizzeria|bar|starbucks|mcdonald|burger king|ticketcorner|steam|playstation)\b/i],
-  ['acquisti', /\b(zalando|galaxus|digitec|ikea|interdiscount|media ?markt|fust|h&m|zara|manor|decathlon|ochsner|amazon|aliexpress|brack)\b/i],
-  ['bambini', /\b(asilo|nido|kita|scuola|schule|école|doposcuola|smallable|babywalz|kinderzimmer)\b/i],
-  ['risparmio', /\b(3a|pilastro 3a|säule 3a|pilier 3a|viac|frankly|finpension|risparmio|sparkonto|épargne)\b/i],
-  ['stipendio', /\b(stipendio|salario|lohn|gehalt|salaire|paga)\b/i],
+  ['salute', /(?<![\p{L}\p{N}])(css|helsana|swica|sanitas|visana|assura|groupe mutuel|concordia|kpt|atupri|ökk|oekk|sympany|egk|agrisano|cassa malati|krankenkasse|caisse[- ]maladie|farmacia|apotheke|pharmacie|amavita|sun ?store|coop vitality|dr\.? med)(?![\p{L}\p{N}])/iu],
+  ['assicurazioni', /(?<![\p{L}\p{N}])(axa|mobiliar|mobiliare|zurich versicherung|zurich assicurazioni|generali|allianz|baloise|helvetia|vaudoise|smile\.direct|tcs)(?![\p{L}\p{N}])/iu],
+  ['spesa', /(?<![\p{L}\p{N}])(migros|coop|denner|lidl|aldi|volg|spar|manor food|aligro|globus delicatessa|otto'?s|landi)(?![\p{L}\p{N}])/iu],
+  ['trasporti', /(?<![\p{L}\p{N}])(sbb|cff|ffs|tpl|fart|autopostale|postauto|arcobaleno|ztv|zvv|tpg|bls|shell|avia|bp|eni|agrola|tamoil|socar|migrol|parking|parcheggio|parkhaus|mobility|uber)(?![\p{L}\p{N}])/iu],
+  ['comunicazioni', /(?<![\p{L}\p{N}])(swisscom|sunrise|salt|wingo|yallo|quickline|upc|serafe|m-budget mobile|coop mobile|init7)(?![\p{L}\p{N}])/iu],
+  ['casa', /(?<![\p{L}\p{N}])(affitto|miete|loyer|pigione|ses|aet|aim|ewz|ckw|bkw|romande energie|elettricità|strom|energie|nebenkosten|spese accessorie|charges)(?![\p{L}\p{N}])/iu],
+  ['tasse', /(?<![\p{L}\p{N}])(imposte|steuern|steueramt|impôts|ufficio circondariale di tassazione|amministrazione federale delle contribuzioni|estv|tassa|gebühr)(?![\p{L}\p{N}])/iu],
+  ['svago', /(?<![\p{L}\p{N}])(netflix|spotify|disney|cinema|kino|ristorante|restaurant|pizzeria|bar|starbucks|mcdonald|burger king|ticketcorner|steam|playstation)(?![\p{L}\p{N}])/iu],
+  ['acquisti', /(?<![\p{L}\p{N}])(zalando|galaxus|digitec|ikea|interdiscount|media ?markt|fust|h&m|zara|manor|decathlon|ochsner|amazon|aliexpress|brack)(?![\p{L}\p{N}])/iu],
+  ['bambini', /(?<![\p{L}\p{N}])(asilo|nido|kita|scuola|schule|école|doposcuola|smallable|babywalz|kinderzimmer)(?![\p{L}\p{N}])/iu],
+  ['risparmio', /(?<![\p{L}\p{N}])(3a|pilastro 3a|säule 3a|pilier 3a|viac|frankly|finpension|risparmio|sparkonto|épargne)(?![\p{L}\p{N}])/iu],
+  ['stipendio', /(?<![\p{L}\p{N}])(stipendio|salario|lohn|gehalt|salaire|paga)(?![\p{L}\p{N}])/iu],
 ]
 
 export function categorize(text: string, cents: number, rules: Rule[]): Category {

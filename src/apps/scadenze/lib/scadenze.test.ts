@@ -105,7 +105,9 @@ describe('scadenze: status and order', () => {
 
 describe('scadenze: calendar file', () => {
   it('escapes text and folds long lines', () => {
-    expect(icsText('a;b,c\\d\ne')).toBe('a\;b\\,c\\\\d\\ne')
+    expect(icsText('a;b,c\\d\ne')).toBe('a\\;b\\,c\\\\d\\ne')
+    // A lone carriage return must not start a new property line.
+    expect(icsText('a\rDTSTART:1\r\nb')).toBe('a\\nDTSTART:1\\nb')
     const long = 'SUMMARY:' + 'è'.repeat(60)
     const folded = fold(long).split('\r\n')
     expect(folded.length).toBeGreaterThan(1)

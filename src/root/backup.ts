@@ -162,7 +162,9 @@ export async function restoreBackup(p: Payload): Promise<void> {
   await clearImages().catch(() => {})
   for (const f of p.files) {
     const blob = new Blob([fromB64(f.data) as BlobPart], { type: f.type })
-    if (f.id.startsWith(AGENDA_PREFIX)) await putImage(f.id.slice(AGENDA_PREFIX.length), blob)
-    else await putFile(f.id, blob)
+    if (f.id.startsWith(AGENDA_PREFIX)) {
+      // agenda shows its notes as <img>: only the image types it writes itself.
+      if (/^image\/(jpeg|png|webp)$/.test(f.type)) await putImage(f.id.slice(AGENDA_PREFIX.length), blob)
+    } else await putFile(f.id, blob)
   }
 }

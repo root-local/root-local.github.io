@@ -171,3 +171,16 @@ describe('spese: summaries', () => {
     expect(csv).toContain(`2026-11-10;"'=HYPERLINK(""x"")";-12.34;altro;`)
   })
 })
+
+describe('categorize with accented words', () => {
+  it('matches words that start or end with an accented letter', () => {
+    expect(categorize('ÖKK Kranken- und Unfallversicherungen', -30000, [])).toBe('salute')
+    expect(categorize('Fattura elettricità novembre', -9000, [])).toBe('casa')
+    expect(categorize('École de musique', -12000, [])).toBe('bambini')
+    expect(categorize('Virement épargne', -50000, [])).toBe('risparmio')
+  })
+  it('still needs whole words', () => {
+    expect(categorize('Sparkasse Zürich', -1000, [])).not.toBe('spesa')
+    expect(categorize('Barbara Muster', -1000, [])).toBe('altro')
+  })
+})
